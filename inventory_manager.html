@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+        height: 100vh;
+        width: 100vw;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: rgb(238, 234, 230);
+        font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    }
+
+    .container {
+        width: 1000px;
+        height: 500px;
+        border-radius: 10px;
+        background-color: rgb(255, 255, 255);
+        box-shadow: 0px 0px 14px 6px rgb(131 131 131 / 50%);
+
+        h1 {
+            margin-left: 10px;
+            display: inline-block;
+        }
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+    }
+
+    .header>div {
+        display: flex;
+        align-items: center;
+    }
+
+    .login_container {
+        /* display: none; */
+        margin: auto;
+        width: 400px;
+        padding: .5rem 3rem;
+
+    }
+
+
+    .form_container {
+        display: flex;
+        flex-direction: column;
+        padding: 2rem;
+        border-radius: 10px;
+        background-color: rgb(247, 242, 242);
+        box-shadow: 0px 0px 5px 2px rgb(131 131 131 / 50%);
+    }
+
+    .form_container>label,
+    input {
+        margin: .5rem 0;
+    }
+
+    input {
+        border: 1px solid aqua;
+        border-radius: 5px;
+        padding: .2rem;
+        height: 1.5rem;
+    }
+
+    textarea {
+        border: 1px solid aqua;
+        border-radius: 5px;
+    }
+
+
+
+    input:focus,
+    textarea:focus {
+        outline: none;
+        border-color: azure;
+        box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    }
+
+    .form_container>button {
+        background-color: rgb(53, 112, 223);
+        color: white;
+        padding: .2rem .5rem;
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+        font-size: medium;
+        height: 35px;
+    }
+
+    .form_container>button:hover {
+        opacity: .9;
+    }
+
+    .form_container>label {
+        font-size: large;
+
+    }
+
+    .error_login {
+        display: none;
+        border: 1px solid red;
+        border-radius: 5px;
+        padding: .2rem;
+        text-align: center;
+        background-color: rgba(255, 0, 0, 0.61);
+        color: white
+    }
+
+    .product {
+        display: none;
+        flex-direction: column;
+        position: relative;
+
+    }
+
+    .header_products {
+        margin-left: 10px;
+    }
+
+
+    /* Table */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+        position: relative;
+    }
+
+    th,
+    td {
+        padding: 10px;
+        border-bottom: 1px solid rgb(rgb(240, 231, 231));
+        text-align: left;
+        padding: 1rem;
+    }
+
+    thead,
+    tbody tr {
+        display: table;
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    th {
+        background: rgb(rgb(175, 59, 59));
+        font-weight: 600
+    }
+
+    tbody {
+        display: block;
+        max-height: 200px;
+        overflow-y: auto;
+        table-layout: fixed;
+    }
+
+    .logOut_button {
+        height: 40px;
+        background-color: rgb(0, 0, 0);
+        color: white;
+        padding: .2rem .5rem;
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+        font-size: medium;
+        margin-right: .5rem;
+    }
+
+    .new_product_button {
+        height: 40px;
+        background-color: rgb(0, 102, 185);
+        color: white;
+        padding: .2rem .5rem;
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+        font-size: medium;
+        margin-right: .5rem;
+    }
+
+    .logOut_button:hover {
+        opacity: .9;
+
+    }
+
+    .new_product_button:hover {
+        opacity: .9;
+    }
+
+
+    .modal_add {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        position: fixed;
+        width: 30%;
+        margin: auto;
+        padding: 2rem;
+        border-radius: 10px;
+        background-color: rgb(247, 242, 242);
+        box-shadow: 0px 0px 5px 2px rgb(131 131 131 / 50%);
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 101;
+
+    }
+
+    .modal_update {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        position: fixed;
+        width: 30%;
+        margin: auto;
+        padding: 2rem;
+        border-radius: 10px;
+        background-color: rgb(247, 242, 242);
+        box-shadow: 0px 0px 5px 2px rgb(131 131 131 / 50%);
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 101;
+    }
+
+    /* 
+    .product_form,
+    #product_form_update {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+    } */
+
+    .row {
+        display: flex;
+        width: 100%;
+        align-items: center;
+
+
+    }
+
+    .row>label {
+        flex: 1;
+    }
+
+    .row>input,
+    .row>textarea {
+        flex: 3;
+
+    }
+
+
+
+    .table_container {
+        position: relative;
+    }
+
+
+
+    .delete_button,
+    #cancel_update,
+    #cancel {
+        background-color: rgb(172, 36, 18);
+        color: white;
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+        padding: .3rem .5rem;
+    }
+
+    .update_button,
+    #save_update,
+    #save {
+        background-color: rgb(0, 102, 185);
+        color: white;
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+        padding: .3rem .5rem;
+    }
+
+    .overlay {
+        position: absolute;
+        height: 100vh;
+        width: 100vw;
+        z-index: 100;
+        background-color: rgba(139, 139, 139, 0.616);
+
+    }
+
+    .add_price_error_message {
+        display: none;
+        border: 1px solid red;
+        border-radius: 5px;
+        padding: .2rem;
+        text-align: center;
+        background-color: rgba(255, 0, 0, 0.61);
+        color: white
+    }
+
+    .add_stock_error_message {
+        display: none;
+        border: 1px solid red;
+        border-radius: 5px;
+        padding: .2rem;
+        text-align: center;
+        background-color: rgba(255, 0, 0, 0.61);
+        color: white
+    }
+
+    .add_empty_error_message {
+        display: none;
+        border: 1px solid red;
+        border-radius: 5px;
+        padding: .2rem;
+        text-align: center;
+        background-color: rgba(255, 0, 0, 0.61);
+        color: white
+    }
+
+    .update_price_error_message {
+        display: none;
+        border: 1px solid red;
+        border-radius: 5px;
+        padding: .2rem;
+        text-align: center;
+        background-color: rgba(255, 0, 0, 0.61);
+        color: white
+    }
+
+    .update_stock_error_message {
+        display: none;
+        border: 1px solid red;
+        border-radius: 5px;
+        padding: .2rem;
+        text-align: center;
+        background-color: rgba(255, 0, 0, 0.61);
+        color: white
+    }
+
+    .update_empty_error_message {
+        display: none;
+        border: 1px solid red;
+        border-radius: 5px;
+        padding: .2rem;
+        text-align: center;
+        background-color: rgba(255, 0, 0, 0.61);
+        color: white
+    }
+</style>
+
+<body>
+    <div id="overlay"></div>
+    <div class="container">
+        <div class="header">
+            <h1>Inventory Manager</h1>
+
+        </div>
+
+
+        <section class="login_container">
+            <form id="login_form" class="form_container" method="POST">
+                <h2>Login</h2>
+                <label for="user">Inserisci lo username</label>
+                <input type="text" name="user" id="user" placeholder="Utente" required>
+                <label for="password">Inserisci la Password</label>
+                <input type="password" name="password" id="password" placeholder="Password" required>
+                <button type="submit">Accedi</button>
+                <p class="error_login">User e/o password errato</p>
+            </form>
+        </section>
+
+        <section class="product">
+            <div class="header_products">
+                <div>
+                    <h2>Elenco Prodotti</h2>
+                    <p>Gestisci i prodotti — crea, modifica, elimina.</p>
+                </div>
+                <div>Prodotti salvati:
+                    <strong class="num_product"></strong>
+                </div>
+            </div>
+            <div class="table_container">
+
+                <table id="products-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Descrizione</th>
+                            <th>Prezzo (€)</th>
+                            <th>Disponibilità</th>
+                            <th>Azioni</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+                <div class="modal_add">
+                    <h3>Aggiungi prodotto</h3>
+                    <form id="product_form">
+                        <div class="row">
+                            <label for="name_add">Nome</label>
+                            <input id="name_add" type="text" />
+                        </div>
+                        <div class="row">
+                            <label for="description_add">Descrizione</label>
+                            <textarea id="description_add" rows="3"></textarea>
+                        </div>
+
+                        <div class="row">
+                            <label for="price_add">Prezzo (€)</label>
+                            <input id="price_add" type="text" />
+                        </div>
+                        <div class="row">
+                            <label for="stock_add">Disponibilità</label>
+                            <input id="stock_add" type="text" />
+                        </div>
+
+                        <div>
+                            <button type="button" id="cancel" class="">Annulla</button>
+                            <button id="save" type="submit" class="">Salva</button>
+                        </div>
+
+                        <p class="add_price_error_message">Il prezzo deve essere un numero</p>
+                        <p class="add_stock_error_message">La quantità deve essere un numero</p>
+                        <p class="add_empty_error_message">Compila tutti i campi</p>
+                    </form>
+                </div>
+                <div class="modal_update">
+                    <h3>Aggiorna prodotto</h3>
+                    <form id="product_form_update">
+                        <div class="row">
+                            <label for="name_update">Nome</label>
+                            <input id="name_update" type="text" />
+                        </div>
+                        <div class="row">
+                            <label for="description_update">Descrizione</label>
+                            <textarea id="description_update" rows="3"></textarea>
+                        </div>
+                        <div class="row">
+                            <label for="price_update">Prezzo (€)</label>
+                            <input id="price_update" type="text" />
+                        </div>
+                        <div class="row">
+                            <label for="stock_update">Disponibilità</label>
+                            <input id="stock_update" type="text" />
+                        </div>
+
+                        <div>
+                            <button id="cancel_update" class="">Annulla</button>
+                            <button id="save_update" type="submit" class="">Salva</button>
+                        </div>
+                        <p class="update_price_error_message">Il prezzo deve essere un numero</p>
+                        <p class="update_stock_error_message">La quantità deve essere un numero</p>
+                        <p class="update_empty_error_message">Compila tutti i campi</p>
+                </div>
+                </form>
+            </div>
+    </div>
+    </section>
+    </div>
+
+    <script>
+        const user = "admin"
+        const password = "password"
+        const form = document.getElementById("login_form")
+        if (JSON.parse(localStorage.getItem("loginStatement") != null && JSON.parse(localStorage.getItem("loginStatement")) != false)) {
+            renderProductWidnow()
+        }
+        form.addEventListener("submit", function (e) {
+            e.preventDefault()
+            let userInputElement = document.getElementsByName("user")[0].value
+            let passwordInputElement = document.getElementsByName("password")[0].value
+            if (user === userInputElement && password === passwordInputElement) {
+                localStorage.setItem("loginStatement", JSON.stringify(true))
+                renderProductWidnow()
+            } else {
+                console.log("Utente o password errata");
+                let errorMessageElement = document.querySelector(".error_login")
+                errorMessageElement.style.display = "block"
+
+                setTimeout(() => {
+                    errorMessageElement.style.display = "none"
+                }, 5000)
+            }
+        }
+        );
+        function renderProductWidnow() {
+            const logged = JSON.parse(localStorage.getItem("loginStatement"))
+            if (logged) {
+                const header = document.querySelector(".header")
+                const buttonContainer = document.createElement("div")
+                const loginContainer = document.querySelector(".login_container")
+                const logOutButton = document.createElement("button")
+                const newProductButton = document.createElement("button")
+                const productList = document.querySelector(".product")
+                logOutButton.innerText = "LogOut"
+                newProductButton.innerText = "Aggiungi prodotto"
+                newProductButton.classList = "new_product_button"
+                logOutButton.classList = "logOut_button"
+                header.insertAdjacentElement("beforeend", buttonContainer)
+                buttonContainer.insertAdjacentElement("beforeend", newProductButton)
+                buttonContainer.insertAdjacentElement("beforeend", logOutButton)
+                // const logOut = document.querySelector(".logOut_button")
+                loginContainer.style.display = "none"
+                productList.style.display = "flex"
+                if (JSON.parse(localStorage.getItem("product")) != null) {
+                    setNumberProducts(JSON.parse(localStorage.getItem("product")).length)
+                } else {
+                    setNumberProducts(0)
+                }
+                logOutButton.addEventListener("click", () => handleLogOut(buttonContainer))
+                renderProductList()
+                newProductButton.addEventListener("click", () => handleAddProduct(JSON.parse(localStorage.getItem("productId"))))
+            }
+        }
+        function renderProductList() {
+            const prodotti = JSON.parse(localStorage.getItem("product"));
+            if (prodotti != null) {
+                const tableBody = document.querySelector("tbody");
+                tableBody.innerHTML = "";
+                prodotti.forEach(element => {
+                    tableBody.insertAdjacentHTML("afterbegin", `
+                <tr>
+                    <td>${element.id}</td>
+                    <td>${element.name}</td>
+                    <td>${element.description}</td>
+                    <td>${element.price}</td>
+                    <td>${element.stock}</td>
+                    <td>${element.action[0]} ${element.action[1]}</td>
+                </tr>
+            `);
+                });
+            }
+            const buttonsDelete = document.querySelectorAll(".delete_button")
+            buttonsDelete.forEach(button => {
+                button.addEventListener("click", function () {
+                    const id = this.getAttribute("attributeDeleteButton");
+                    deleteProduct(id)
+                }, { once: true });
+            });
+            const buttonsUpdate = document.querySelectorAll(".update_button")
+            buttonsUpdate.forEach(button => {
+                button.addEventListener("click", function () {
+                    const id = this.getAttribute("attributeUpdateButton");
+                    updateProduct(id)
+                }, { once: true });
+            });
+        }
+
+
+        function handleLogOut(buttonContainer) {
+            if (JSON.parse(localStorage.getItem("loginStatement"))) {
+                const loginContainer = document.querySelector(".login_container")
+                const productList = document.querySelector(".product")
+                buttonContainer.remove()
+                loginContainer.style.display = "block"
+                productList.style.display = "none"
+                localStorage.setItem("loginStatement", JSON.stringify(false))
+                let userInputElement = document.getElementsByName("user")[0].value = ""
+                let passwordInputElement = document.getElementsByName("password")[0].value = ""
+            }
+        }
+        function handleAddProduct(id) {
+            let divOverlay = document.querySelector("#overlay");
+            divOverlay.classList = "overlay";
+
+            const productSection = document.querySelector(".product");
+            const modal_add = document.querySelector(".modal_add");
+            modal_add.style.display = "flex";
+
+            const cancelButton = document.querySelector("#cancel");
+            const saveBtn = document.querySelector("#save");
+
+            cancelButton.addEventListener("click", () => {
+                modal_add.style.display = "none";
+                divOverlay.classList = "";
+            }, { once: true });
+
+            saveBtn.addEventListener("click", (e) => {
+                e.preventDefault();
+                const name = document.querySelector("#name_add").value.trim();
+                const description = document.querySelector("#description_add").value.trim();
+                const priceValue = document.querySelector("#price_add").value;
+                const stockValue = document.querySelector("#stock_add").value;
+                if (!name || !description || !priceValue || !stockValue) {
+                    let errorMessage = document.querySelector(".add_empty_error_message");
+                    errorMessage.style.display = "block";
+                    setTimeout(() => {
+                        errorMessage.style.display = "none";
+                    }, 5000);
+                    handleAddProduct(JSON.parse(localStorage.getItem("productId")))
+                    return;
+                }
+
+                let price = parseFloat(priceValue);
+                if (isNaN(price)) {
+                    let errorMessage = document.querySelector(".add_price_error_message");
+                    errorMessage.style.display = "block";
+                    setTimeout(() => {
+                        errorMessage.style.display = "none";
+                    }, 5000);
+                    handleAddProduct(JSON.parse(localStorage.getItem("productId")))
+                    return;
+                }
+                let stock = parseInt(stockValue);
+                if (isNaN(stock)) {
+                    let errorMessage = document.querySelector(".add_stock_error_message");
+                    errorMessage.style.display = "block";
+                    setTimeout(() => {
+                        errorMessage.style.display = "none";
+                    }, 5000);
+                    handleAddProduct(JSON.parse(localStorage.getItem("productId")))
+                    return;
+                }
+                if (id === null || localStorage.getItem("productId") === null) {
+                    localStorage.setItem("productId", JSON.stringify(1));
+                }
+                let productId = JSON.parse(localStorage.getItem("productId"));
+                const deleteButtonHtml = `<button class='delete_button' attributeDeleteButton=${productId}>Elimina</button>`;
+                const updateButtonHtml = `<button class='update_button' attributeUpdateButton=${productId}>Modifica</button>`;
+                let product = {
+                    id: productId,
+                    name: name,
+                    description: description,
+                    price: price.toFixed(2),
+                    stock: stock,
+                    action: [deleteButtonHtml, updateButtonHtml]
+                };
+                let productListArray = JSON.parse(localStorage.getItem("product")) || [];
+                productListArray.push(product);
+                localStorage.setItem("product", JSON.stringify(productListArray));
+                setNumberProducts(productListArray.length);
+                localStorage.setItem("productId", JSON.stringify(productId + 1));
+                modal_add.style.display = "none";
+                divOverlay.classList = "";
+                document.querySelector("#name_add").value = "";
+                document.querySelector("#description_add").value = "";
+                document.querySelector("#price_add").value = "";
+                document.querySelector("#stock_add").value = "";
+                renderProductList();
+            }, { once: true });
+        }
+
+        function setNumberProducts(num) {
+            if (num != null) {
+                localStorage.setItem("numberProducts", JSON.stringify(num))
+                const productCounter = document.querySelector(".num_product")
+                productCounter.innerText = JSON.parse(localStorage.getItem("numberProducts"))
+            } else {
+                const productCounter = document.querySelector(".num_product")
+                productCounter.textContent = "0"
+            }
+
+        }
+        function deleteProduct(id) {
+            let productListArray = JSON.parse(localStorage.getItem("product"))
+            let newProductListArray = productListArray.filter(element => element.id != id);
+            localStorage.setItem("product", JSON.stringify(newProductListArray))
+            setNumberProducts(newProductListArray.length)
+            renderProductList()
+        }
+        function updateProduct(id) {
+            const overlay = document.querySelector("#overlay");
+            overlay.classList = "overlay";
+
+            let productListArray = JSON.parse(localStorage.getItem("product")) || [];
+            let selectedProduct = productListArray.find(element => element.id == id);
+
+            const modal_update = document.querySelector(".modal_update");
+            modal_update.style.display = "flex";
+            document.querySelector("#name_update").value = selectedProduct.name;
+            document.querySelector("#description_update").value = selectedProduct.description;
+            document.querySelector("#price_update").value = selectedProduct.price;
+            document.querySelector("#stock_update").value = selectedProduct.stock;
+            const saveButton = document.querySelector("#save_update");
+            const cancelButton = document.querySelector("#cancel_update");
+            cancelButton.addEventListener("click", function () {
+                modal_update.style.display = "none";
+                overlay.classList = "";
+            }, { once: true });
+            saveButton.addEventListener("click", (e) => {
+                e.preventDefault();
+                const name = document.querySelector("#name_update").value.trim();
+                const description = document.querySelector("#description_update").value.trim();
+                const priceValue = document.querySelector("#price_update").value;
+                const stockValue = document.querySelector("#stock_update").value;
+                if (!name || !description || !priceValue || !stockValue) {
+                    let errorMessage = document.querySelector(".update_empty_error_message");
+                    errorMessage.style.display = "block";
+                    setTimeout(() => {
+                        errorMessage.style.display = "none";
+                    }, 5000);
+                    updateProduct(id)
+                    return;
+                }
+                const price = parseFloat(priceValue);
+                if (isNaN(price)) {
+                    let errorMessage = document.querySelector(".update_price_error_message");
+                    errorMessage.style.display = "block";
+                    setTimeout(() => {
+                        errorMessage.style.display = "none";
+                    }, 5000);
+                    updateProduct(id)
+                    return;
+                }
+                const stock = parseInt(stockValue);
+                if (isNaN(stock)) {
+                    let errorMessage = document.querySelector(".update_price_error_message");
+                    errorMessage.style.display = "block";
+                    setTimeout(() => {
+                        errorMessage.style.display = "none";
+                    }, 5000);
+                    updateProduct(id)
+                    return;
+                }
+                const productToUpdate = productListArray.find(product => product.id == id);
+                if (productToUpdate) {
+                    productToUpdate.name = name;
+                    productToUpdate.description = description;
+                    productToUpdate.price = price.toFixed(2);
+                    productToUpdate.stock = stock;
+                }
+                localStorage.setItem("product", JSON.stringify(productListArray));
+                setNumberProducts(productListArray.length);
+                modal_update.style.display = "none";
+                overlay.classList = "";
+                renderProductList();
+            }, { once: true });
+        }
+
+
+
+    </script>
+</body>
+
+</html>
